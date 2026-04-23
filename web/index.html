@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSatur Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="minimal-header">
+            <div class="logo">
+                <span class="dot"></span>
+                <h1>DSatur</h1>
+            </div>
+            <div class="controls-top">
+                <button id="load-brazil" class="btn-text">Resetar Mapa</button>
+                <div class="speed-box">
+                    <input type="range" id="speed" min="1000" max="2400" value="2000">
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="viz-container">
+                <div id="canvas-container"></div>
+                
+                <div class="floating-panel">
+                    <div class="panel-section">
+                        <div class="file-upload-main">
+                            <label for="file-selector" class="btn-import">
+                                <span class="icon">📁</span> Carregar Novo Grafo
+                            </label>
+                            <input type="file" id="file-selector" accept=".txt" style="display: none;">
+                            <p id="file-name">brasil.txt</p>
+                        </div>
+                    </div>
+
+                    <div class="panel-section status-minimal">
+                        <div class="status-row">
+                            <span id="current-v" class="v-display">-</span>
+                            <span class="v-label">Estado</span>
+                        </div>
+                        <div class="status-stats">
+                            <div class="stat">
+                                <span id="current-ds">-</span>
+                                <label>Saturação</label>
+                            </div>
+                            <div class="stat">
+                                <span id="total-colors">-</span>
+                                <label>Cores</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section actions">
+                        <button id="start-btn" class="btn-primary" disabled>Iniciar</button>
+                        <button id="reset-btn" class="btn-icon">↺</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

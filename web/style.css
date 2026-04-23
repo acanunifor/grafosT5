@@ -1,0 +1,119 @@
+:root {
+    --bg: #0b0e14;
+    --panel-bg: rgba(20, 24, 33, 0.75);
+    --accent: #6366f1;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.minimal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    z-index: 100;
+}
+
+.logo { display: flex; align-items: center; gap: 0.8rem; }
+.logo .dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 15px var(--accent); }
+.logo h1 { font-size: 1.2rem; font-weight: 600; letter-spacing: 1px; }
+.logo span { opacity: 0.5; font-weight: 300; }
+
+.controls-top { display: flex; align-items: center; gap: 2rem; }
+.btn-text { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+.btn-text:hover { color: var(--text); }
+
+input[type="range"] { accent-color: var(--accent); width: 100px; height: 4px; border-radius: 2px; }
+
+main { flex: 1; position: relative; }
+.viz-container { width: 100%; height: 100%; position: relative; }
+#canvas-container { width: 100%; height: 100%; }
+
+.floating-panel {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    width: 300px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.panel-section { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.btn-import { 
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    background: var(--glass); border: 1px dashed var(--accent); color: var(--text);
+    padding: 1rem; border-radius: 1rem; cursor: pointer; font-weight: 600;
+    transition: all 0.3s; font-size: 0.9rem;
+}
+.btn-import:hover { background: var(--accent); border-style: solid; box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+
+#file-name { font-size: 0.75rem; text-align: center; opacity: 0.5; font-weight: 400; }
+
+.status-row { display: flex; align-items: baseline; gap: 0.5rem; }
+.v-display { font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.v-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+.status-stats { display: flex; gap: 2rem; border-top: 1px solid var(--glass); padding-top: 1rem; }
+.stat { display: flex; flex-direction: column; }
+.stat span { font-size: 1.1rem; font-weight: 600; }
+.stat label { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; }
+
+.actions { flex-direction: row !important; gap: 1rem; align-items: center; }
+.btn-primary { 
+    flex: 1; background: var(--accent); border: none; color: white; padding: 0.8rem; 
+    border-radius: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4); }
+.btn-primary:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.btn-icon { 
+    background: var(--glass); border: 1px solid var(--border); color: var(--text); 
+    width: 44px; height: 44px; border-radius: 0.8rem; cursor: pointer; transition: background 0.3s;
+    font-size: 1.2rem;
+}
+.btn-icon:hover { background: var(--border); }
+
+/* Graph styling */
+.node circle { stroke: none; transition: fill 0.4s; }
+.node text { fill: white; font-size: 9px; font-weight: 500; pointer-events: none; opacity: 0.7; }
+.link { stroke: rgba(255,255,255,0.05); stroke-width: 1px; }
+
+.node.active circle { 
+    stroke: white; stroke-width: 2px; 
+    filter: drop-shadow(0 0 10px white);
+}
+
+.color-0 { fill: #1e293b; }
+.color-1 { fill: #4f46e5; }
+.color-2 { fill: #10b981; }
+.color-3 { fill: #f59e0b; }
+.color-4 { fill: #ec4899; }
+.color-5 { fill: #6366f1; }
+.color-6 { fill: #14b8a6; }
+.color-7 { fill: #f43f5e; }
+.color-8 { fill: #d946ef; }
