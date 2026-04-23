@@ -41,4 +41,7 @@ python src/main.py dados/brasil.txt
 Abra `web/index.html` em qualquer navegador moderno.
 
 ## Vídeo Explicativo
-Link do vídeo: [INSIRA O LINK DO VÍDEO AQUI]
+Link do vídeo: [](https://youtu.be/Nr0vV-bEJp4?si=9M7g7ij2nFgG5q_c)
+
+
+Grupo I, Cauan Gomes, João Victor e Isadora Ferreira
